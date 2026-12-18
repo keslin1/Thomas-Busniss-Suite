@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Verifikasyon fakti · Les Cayes Dropshipping</title>
+<style>
+  :root{--bg:#120e18;--card:#1a1520;--gold:#d4af37;--gold2:#f6dc8e;--txt:#ddd8cc;--mut:rgba(200,190,175,.6);--ok:#5fd39c;--bad:#f0735a}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;justify-content:center;align-items:flex-start;padding:22px 14px 34px;background:radial-gradient(circle at 50% 0,#241a30,var(--bg) 60%);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{width:100%;max-width:420px}
+  .brand{text-align:center;margin-bottom:14px}
+  .brand b{display:block;font-size:.82rem;letter-spacing:.14em;color:var(--gold)}
+  .brand span{font-size:.7rem;color:var(--mut)}
+  .card{background:var(--card);border:1px solid rgba(212,175,55,.4);border-radius:20px;padding:24px 20px 20px;box-shadow:0 10px 40px rgba(0,0,0,.55)}
+  .seal{width:68px;height:68px;margin:0 auto 10px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:700}
+  .seal.ok{background:rgba(95,211,156,.14);border:2px solid var(--ok);color:var(--ok)}
+  .seal.bad{background:rgba(240,115,90,.12);border:2px solid var(--bad);color:var(--bad)}
+  h1{margin:0 0 4px;text-align:center;font-size:1.15rem;letter-spacing:.04em}
+  .sub{text-align:center;font-size:.78rem;color:var(--mut);margin-bottom:16px}
+  .badge{display:block;width:max-content;margin:0 auto 16px;padding:5px 14px;border-radius:99px;font-size:.78rem;font-weight:700;letter-spacing:.08em;background:rgba(95,211,156,.14);color:var(--ok);border:1px solid rgba(95,211,156,.5)}
+  .rows{border:1px solid rgba(255,255,255,.09);border-radius:14px;background:rgba(255,255,255,.03);padding:4px 14px;margin-bottom:14px}
+  .row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.09);font-size:.88rem}
+  .row:last-child{border-bottom:0}
+  .row span{color:var(--mut)}
+  .row b{text-align:right;word-break:break-word}
+  .row.big b{color:var(--gold2);font-size:1.05rem}
+  .msg{border-left:3px solid var(--gold);background:rgba(212,175,55,.07);border-radius:10px;padding:12px 14px;font-size:.88rem;line-height:1.5;margin-bottom:14px}
+  .foot{text-align:center;font-size:.72rem;color:var(--mut);line-height:1.6}
+  .foot a{color:var(--gold);text-decoration:none}
+  .load{text-align:center;padding:36px 0;color:var(--mut);font-size:.9rem}
+  .spin{width:34px;height:34px;margin:0 auto 12px;border:3px solid rgba(212,175,55,.25);border-top-color:var(--gold);border-radius:50%;animation:s 1s linear infinite}
+  @keyframes s{to{transform:rotate(360deg)}}
+  button{margin:14px auto 0;display:block;padding:11px 22px;border:0;border-radius:12px;font-weight:700;color:#1d1200;background:linear-gradient(135deg,#f6dc8e,#d9b440 50%,#b78a12);cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><b>LES CAYES DROPSHIPPING CO., LTD.</b><span>Verifikasyon ofisyèl fakti</span></div>
+  <div class="card" id="card"><div class="load"><div class="spin"></div>Verifikasyon an ap fèt…</div></div>
+</div>
+<script>
+/* ★ MESSAJ PÈSONALIZE — modifye tèks sa a pou chanje sa kliyan an wè lè l eskane (kreyòl) */
+const CUSTOM_MESSAGE = "Fakti sa a otantik e li soti dirèkteman nan Les Cayes Dropshipping. Mèsi anpil paske w fè nou konfyans — nou la pou akonpaye w nan tout pwojè komès ak livrezon USA → Ayiti.";
+
+const card = document.getElementById('card');
+const qs = new URLSearchParams(location.search);
+const id = qs.get('id') || '', k = qs.get('k') || '';
+
+function el(tag, cls, txt) { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
+function row(label, value, big) {
+  if (!value) return null;
+  const r = el('div', 'row' + (big ? ' big' : '')); r.append(el('span', '', label), el('b', '', value)); return r;
+}
+function footer() {
+  const f = el('div', 'foot');
+  f.append('Pou nenpòt kesyon : ');
+  const a = el('a', '', '+509 35 60 88 69'); a.href = 'tel:+50935608869'; f.append(a);
+  f.append(document.createElement('br'), 'lescayesdropshipping@gmail.com');
+  return f;
+}
+function showError(title, text, retry) {
+  card.replaceChildren();
+  const s = el('div', 'seal bad', '!'); card.append(s, el('h1', '', title), el('div', 'sub', text));
+  if (retry) { const b = el('button', '', 'Eseye ankò'); b.onclick = load; card.append(b); }
+  card.append(footer());
+}
+function render(d) {
+  card.replaceChildren();
+  card.append(el('div', 'seal ok', '✓'), el('h1', '', 'FAKTI OTANTIK'), el('div', 'sub', 'Dokiman sa a verifye pa Les Cayes Dropshipping'));
+  card.append(el('div', 'badge', 'PEYE · VALAB'));
+  const rows = el('div', 'rows');
+  [row('Nimewo fakti', d.no), row('Kliyan', d.client), row('Kalite', d.type), row('Dat fakti', d.date),
+   row('Total', d.totalHtg || d.totalUsd, true), (d.totalHtg && d.totalUsd) ? row('Total (USD)', d.totalUsd) : null,
+   row('Montan peye', d.paid), row('Balans', d.solde),
+   row('Dat kòmand', d.dateCmd), row('Machandiz nan USA', d.dateUSA), row('Disponib Ayiti', d.dateHT)
+  ].forEach(r => r && rows.append(r));
+  card.append(rows, el('div', 'msg', CUSTOM_MESSAGE), footer());
+}
+async function load() {
+  card.replaceChildren(); const l = el('div', 'load'); l.append(el('div', 'spin'), 'Verifikasyon an ap fèt…'); card.append(l);
+  if (!/^lcd\d{4,8}$/.test(id) || !/^[A-Za-z0-9]{10,24}$/.test(k)) { showError('Lyen pa valab', 'QR kòd sa a pa konplè oswa li modifye.'); return; }
+  try {
+    const r = await fetch('/api/fiche?id=' + encodeURIComponent(id) + '&k=' + encodeURIComponent(k), { cache: 'no-store' });
+    if (r.status === 404) { showError('Fakti pa jwenn', 'Fakti sa a pa disponib pou kounye a. Si w jis resevwa l, eseye ankò nan kèk minit oswa kontakte nou.', true); return; }
+    if (!r.ok) throw new Error('http');
+    render((await r.json()).data || {});
+  } catch (err) { showError('Pa gen koneksyon', 'Verifye entènèt ou epi eseye ankò.', true); }
+}
+load();
+</script>
+</body>
+</html>
